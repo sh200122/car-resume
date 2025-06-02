@@ -240,9 +240,9 @@ export default class ProjectsSection {
         ],
         floorTexture: this.resources.items.projectsBonhomme10ansFloorTexture,
         link: {
-          href: "https://github.com/sh200122",
-          x: .8,
-          y: -3,
+          href: "https://lehua.netlify.app/",
+          x: 0.8,
+          y: -5,
           halfExtents: {
             x: 3.2,
             y: 1.5,
