@@ -22,6 +22,7 @@ import Controls from './Controls.js'
 import Sounds from './Sounds.js'
 import gsap from 'gsap'
 import EasterEggs from './EasterEggs.js'
+import Trees from './Trees.js'
 
 export default class World
 {
@@ -76,6 +77,7 @@ export default class World
         this.setWalls()
         this.setSections()
         this.setEasterEggs()
+        this.setTrees()
     }
 
     setReveal()
@@ -508,5 +510,16 @@ export default class World
             physics: this.physics
         })
         this.container.add(this.easterEggs.container)
+    }
+
+    setTrees()
+    {
+        this.trees = new Trees({
+            objects: this.objects,
+            materials: this.materials,
+            camera: this.camera,
+            sizes: this.sizes
+        })
+        this.container.add(this.trees.container)
     }
 }
