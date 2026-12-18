@@ -1,6 +1,9 @@
 # Project build
 dist/
 
+# Local Trellis task workspace
+.trellis/
+
 # Parcel cache
 .cache
 

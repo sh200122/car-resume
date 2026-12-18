@@ -17,17 +17,48 @@
         top: 10%;
         left: 50%;
         transform: translate(-50%, -50%);
-        background-color: white;
-        padding: 20px;
-        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        padding: 20px 44px 20px 20px;
+        max-width: min(520px, calc(100vw - 32px));
+        border-radius: 16px;
+        border: 1px solid rgba(255, 255, 255, 0.45);
+        background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.52) 0%,
+          rgba(255, 255, 255, 0.28) 100%
+        );
+        -webkit-backdrop-filter: saturate(180%) blur(24px);
+        backdrop-filter: saturate(180%) blur(24px);
+        box-shadow:
+          0 8px 32px rgba(0, 0, 0, 0.12),
+          inset 0 1px 0 rgba(255, 255, 255, 0.55);
+        color: rgba(0, 0, 0, 0.85);
+        line-height: 1.5;
         z-index: 1000;
       }
       .custom-alert a {
         color: #007bff;
         text-decoration: none;
       }
-      .custom-alert button {
-        margin-top: 10px;
+      .custom-alert__close {
+        position: absolute;
+        top: 8px;
+        right: 8px;
+        width: 28px;
+        height: 28px;
+        margin: 0;
+        padding: 0;
+        border: none;
+        border-radius: 8px;
+        background: transparent;
+        color: rgba(0, 0, 0, 0.55);
+        font-size: 16px;
+        line-height: 28px;
+        text-align: center;
+        cursor: pointer;
+      }
+      .custom-alert__close:hover {
+        background: rgba(0, 0, 0, 0.06);
+        color: rgba(0, 0, 0, 0.8);
       }
     </style>
   </head>
@@ -36,10 +67,17 @@
     <canvas class="canvas js-canvas"></canvas>
 
     <div class="custom-alert" id="customAlert">
+      <button
+        type="button"
+        class="custom-alert__close"
+        onclick="closeAlert()"
+        aria-label="关闭"
+      >
+        ❎
+      </button>
       如果你觉得这个小项目不错，请前往
       <a href="https://github.com/sh200122/car-resume" target="_blank">GitHub</a>
       给我一颗Star⭐
-      <button onclick="closeAlert()">关闭</button>
     </div>
 
     <script type="module" src="./index.js"></script>
